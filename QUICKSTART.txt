@@ -1,0 +1,121 @@
+================================================================================
+  VOICE-TO-TEXT APPLICATION - QUICK START GUIDE
+================================================================================
+
+🎯 GOAL: Get the app running in 5 steps
+
+================================================================================
+STEP 1: Install vcpkg (if not already installed)
+================================================================================
+
+cd ~
+git clone https://github.com/Microsoft/vcpkg.git
+cd vcpkg
+./bootstrap-vcpkg.sh
+
+# Add to your shell profile
+echo 'export VCPKG_ROOT=~/vcpkg' >> ~/.zshrc
+echo 'export PATH=$VCPKG_ROOT:$PATH' >> ~/.zshrc
+source ~/.zshrc
+
+================================================================================
+STEP 2: Run the automated setup script
+================================================================================
+
+cd /Users/dhurghamfaris/Development/voice-to-text-app
+./setup.sh
+
+# This will:
+# - Install portaudio, sdl2, clip via vcpkg
+# - Clone and build whisper.cpp
+# - Clone Dear ImGui
+# - Download the Whisper tiny model
+
+================================================================================
+STEP 3: Build the application
+================================================================================
+
+mkdir build && cd build
+cmake .. -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake
+cmake --build .
+
+================================================================================
+STEP 4: Grant microphone permissions (macOS)
+================================================================================
+
+Go to: System Preferences → Security & Privacy → Privacy → Microphone
+Add: Terminal.app (or your terminal app)
+Restart your terminal
+
+================================================================================
+STEP 5: Run the application
+================================================================================
+
+./voice_to_text
+
+# Or with a different model
+./voice_to_text ../models/ggml-base.bin
+
+================================================================================
+USAGE
+================================================================================
+
+1. Click "Start Recording"
+2. Speak clearly into your microphone
+3. Click "Stop Recording" (wait a few seconds for transcription)
+4. Text appears in the text area
+5. Click "Copy Text" to copy to clipboard
+
+================================================================================
+TROUBLESHOOTING
+================================================================================
+
+Problem: "No default input device"
+Solution: Check System Preferences → Sound → Input and select your microphone
+
+Problem: CMake can't find dependencies
+Solution: Make sure you used -DCMAKE_TOOLCHAIN_FILE=$VCPKG_ROOT/...
+
+Problem: Whisper model not found
+Solution: Check that models/ggml-tiny.bin exists (run setup.sh again)
+
+Problem: Build errors with whisper.cpp
+Solution: cd external/whisper.cpp && make clean && make libwhisper.a
+
+================================================================================
+FILES CREATED
+================================================================================
+
+/Users/dhurghamfaris/Development/voice-to-text-app/
+├── CMakeLists.txt           ✅ Build configuration
+├── include/                 ✅ Header files
+│   ├── audio_recorder.hpp
+│   ├── speech_recognizer.hpp
+│   └── ui_manager.hpp
+├── src/                     ✅ Source files
+│   ├── main.cpp
+│   ├── audio_recorder.cpp
+│   ├── speech_recognizer.cpp
+│   └── ui_manager.cpp
+├── setup.sh                 ✅ Automated setup script
+├── README.md               ✅ Full documentation
+├── .gitignore              ✅ Git ignore file
+└── QUICKSTART.txt          ✅ This file
+
+Still needed (will be created by setup.sh):
+├── external/
+│   ├── imgui/              ⏳ Clone from GitHub
+│   └── whisper.cpp/        ⏳ Clone and build
+└── models/
+    └── ggml-tiny.bin       ⏳ Download (~75MB)
+
+================================================================================
+NEXT STEPS
+================================================================================
+
+Run this command to get started:
+
+    cd /Users/dhurghamfaris/Development/voice-to-text-app && ./setup.sh
+
+================================================================================
+
